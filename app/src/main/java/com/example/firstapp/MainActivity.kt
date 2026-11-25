@@ -15,11 +15,15 @@ import com.example.firstapp.ui.theme.FirstAppTheme
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.TextField
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,7 +32,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             FirstAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
+                    MainScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -40,10 +44,22 @@ fun MainScreen(modifier: Modifier = Modifier) {
     Column(modifier) {
         Text (
             text = "Введите ваш возраст",
-            fontSize = 80.sp,
+            fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            
         )
+
+        TextField(
+            value = "Здесь вводите свой возраст", onValueChange = {}
+        )
+
+        Button(onClick = {}, shape = RoundedCornerShape(15.dp),  modifier = Modifier.padding(10.dp)) {
+            Text(
+                text = "Отправить",
+                fontSize = 24.sp,
+            )
+        }
     }
 }
 
@@ -51,6 +67,6 @@ fun MainScreen(modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     FirstAppTheme {
-
+        MainScreen()
     }
 }
