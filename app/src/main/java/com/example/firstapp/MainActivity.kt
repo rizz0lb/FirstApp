@@ -66,7 +66,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
             text = "Введите ваш возраст",
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Center
         )
 
         TextField(
